@@ -75,13 +75,13 @@ VALIDATE $? "Installing MySQL Client"
 mysql -h mysql.kamireddy.online -u root -pExpenseApp@1 < /app/schema/backend.sql &>>$LOG_FILE_NAME
 VALIDATE $? "Setting up the transactions schema and tables"
 
-systemctl daemon-reload &>>$LOG_FILE_NAME
+systemctl daemon-reload 
 VALIDATE $? "Daemon Reload"
 
-systemctl enable backend &>>$LOG_FILE_NAME
+systemctl enable backend 
 VALIDATE $? "Enabling backend"
 
-systemctl restart backend &>>$LOG_FILE_NAME
+systemctl restart backend 
 VALIDATE $? "Starting Backend"
 
 
