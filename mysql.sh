@@ -26,6 +26,7 @@ VALIDAT(){
         echo -e " $2 ... $R Failure $N"
     else
         echo -e " $2 ... $G Success $N"
+    fi 
 }
 
 dnf install mysql-server -y &>>$LOG_FILE_NAME
