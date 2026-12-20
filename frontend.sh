@@ -50,7 +50,7 @@ dnf install zip -y   &>>$LOG_FILE_NAME
 VALIDAT $? "Installing zip"
 
 cd /usr/share/nginx/html 
-VALIDATE $? "Moving to HTML directory"
+VALIDAT $? "Moving to HTML directory"
 
 unzip /tmp/frontend.zip  &>>$LOG_FILE_NAME
 VALIDAT $? "Unzip"

@@ -61,28 +61,28 @@ cd /app
 rm -rf /app/*
 
 unzip /tmp/backend.zip &>>$LOG_FILE_NAME
-VALIDATE $? "unzip backend"
+VALIDAT $? "unzip backend"
 
 npm install &>>$LOG_FILE_NAME
-VALIDATE $? "Installing dependencies"
+VALIDAT $? "Installing dependencies"
 
 cp /home/ec2-user/expense-shell-d/backend.service /etc/systemd/system/backend.service 
 VALIDAT $? "creating systemctl service"
 
 dnf install mysql -y &>>$LOG_FILE_NAME
-VALIDATE $? "Installing MySQL Client"
+VALIDAT $? "Installing MySQL Client"
 
 mysql -h mysql.kamireddy.online -u root -pExpenseApp@1 < /app/schema/backend.sql &>>$LOG_FILE_NAME
-VALIDATE $? "Setting up the transactions schema and tables"
+VALIDAT $? "Setting up the transactions schema and tables"
 
-systemctl daemon-reload 
-VALIDATE $? "Daemon Reload"
+systemctl daemon-reload  &>>$LOG_FILE_NAME
+VALIDAT $? "Daemon Reload"
 
-systemctl enable backend 
-VALIDATE $? "Enabling backend"
+systemctl enable backend  &>>$LOG_FILE_NAME
+VALIDAT $? "Enabling backend"
 
-systemctl restart backend 
-VALIDATE $? "Starting Backend"
+systemctl restart backend  &>>$LOG_FILE_NAME
+VALIDAT $? "Starting Backend"
 
 
 
