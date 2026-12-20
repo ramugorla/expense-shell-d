@@ -1,0 +1,46 @@
+#!/bin/bash 
+
+USERID=$(id -u)
+
+R="\e[31m"
+G="\e[32m"
+Y="\e[33m"
+N="\e[37m"
+
+if [ $USERID -ne 0 ]
+then 
+    echo -e " $R Error:: $N User should have root access to run the script"
+fi 
+
+LOGS_FOLDER="/home/ec2-user/expense-logs"
+LOG_FILE=$(echo $0 | cut -d "." -f1)
+TIMESTAMP=$(date +%Y-%m-%d-%H-%M-%S)
+LOG_FILE_NAME="$LOGS_FOLDER/$LOG_FILE-$TIMESTAMP.log"
+
+
+mkdir -p $LOGS_FOLDER 
+
+VALIDAT(){
+    if [ $1 -ne 0 ]
+    then
+        echo -e " $2 ... $R Failure $N"
+    else
+        echo -e " $2 ... $G Success $N"
+    fi 
+}
+
+
+dnf module disable nodejs -y &>>$LOG_FILE_NAME
+VALIDAT $? "Disabling nodejs 16"
+
+dnf module enable nodejs:20 -y &>>$LOG_FILE_NAME
+VALIDAT $? "Enabling nodejs 20 version"
+
+dnf install nodejs -y &>>$LOG_FILE_NAME
+VALIDAT $? "Installing Nodejs"
+
+useradd expense &>>$LOG_FILE_NAME
+VALIDAT $? "Creating expense user"
+
+
+

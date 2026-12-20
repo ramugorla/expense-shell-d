@@ -15,7 +15,7 @@ fi
 LOGS_FOLDER="/home/ec2-user/expense-logs"
 LOG_FILE=$(echo $0 | cut -d "." -f1)
 TIMESTAMP=$(date +%Y-%m-%d-%H-%M-%S)
-LOG_FILE_NAME="$LOGS_FOLDER/$LOG_FILE-$TIMESTAMP"
+LOG_FILE_NAME="$LOGS_FOLDER/$LOG_FILE-$TIMESTAMP.log"
 
 
 mkdir -p $LOGS_FOLDER 
@@ -44,7 +44,7 @@ then
     mysql_secure_installation --set-root-pass ExpenseApp@1 &>>$LOG_FILE_NAME
     VALIDAT $? "Setting up root password to Mysql server"
 else
-    echo "Root password already setup"
+    echo -e "Root password already setup ... $Y Skipping $N"
 fi 
 
 
