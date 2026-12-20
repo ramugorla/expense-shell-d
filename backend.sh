@@ -39,8 +39,19 @@ VALIDAT $? "Enabling nodejs 20 version"
 dnf install nodejs -y &>>$LOG_FILE_NAME
 VALIDAT $? "Installing Nodejs"
 
-useradd expense &>>$LOG_FILE_NAME
-VALIDAT $? "Creating expense user"
+id expense &>>$LOG_FILE_NAME
+if [ $? -ne 0 ]
+then
+    useradd expense &>>$LOG_FILE_NAME
+    VALIDAT $? "Creating expense user"
+else
+    echo -e "Expense user already exist ... $Y Skipping $N"
+fi 
+
+
+
+
+
 
 
 
