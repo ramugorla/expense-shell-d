@@ -51,6 +51,9 @@ fi
 mkdir -p /app &>>$LOG_FILE_NAME
 VALIDAT $? "Creating app directory"
 
+dnf install zip -y &>>$LOG_FILE_NAME
+VALIDAT $? "Installing zip"
+
 curl -o /tmp/backend.zip https://expense-builds.s3.us-east-1.amazonaws.com/expense-backend-v2.zip &>>$LOG_FILE_NAME
 VALIDATE $? "Downloading backend"
 
