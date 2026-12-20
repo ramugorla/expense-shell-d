@@ -38,8 +38,17 @@ VALIDAT $? "Enabling Mysql Server"
 systemctl start mysqld &>>$LOG_FILE_NAME
 VALIDAT $? "Start Mysql Server"
 
-mysql_secure_installation --set-root-pass ExpenseApp@1 &>>$LOG_FILE_NAME
-VALIDAT $? "Setting up root password to Mysql server"
+mysql -h mysql.kamireddy.online -u root -pExpenseApp@1 -e 'show databases;' &>>$LOG_FILE_NAME
+if [ $? -ne 0 ]
+then
+    mysql_secure_installation --set-root-pass ExpenseApp@1 &>>$LOG_FILE_NAME
+    VALIDAT $? "Setting up root password to Mysql server"
+else
+    echo "Root password already setup"
+fi 
+
+
+
 
 
 
