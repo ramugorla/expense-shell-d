@@ -48,6 +48,17 @@ else
     echo -e "Expense user already exist ... $Y Skipping $N"
 fi 
 
+mkdir /app
+VALIDAT $? "Creating app directory"
+
+# curl -o /tmp/backend.zip https://expense-builds.s3.us-east-1.amazonaws.com/expense-backend-v2.zip &>>$LOG_FILE_NAME
+# VALIDATE $? "Downloading backend"
+
+# cd /app
+
+# unzip /tmp/backend.zip &>>$LOG_FILE_NAME
+# VALIDATE $? "unzip backend"
+
 
 
 
